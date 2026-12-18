@@ -46,7 +46,7 @@ export function getApiBaseUrl(): string {
     // ignore
   }
   if (Capacitor.isNativePlatform()) {
-    return (import.meta.env.VITE_API_URL || 'http://192.168.1.154:3000').replace(/\/+$/, '');
+    return (import.meta.env.VITE_API_URL || 'https://pnsbc-parish-suite.onrender.com').replace(/\/+$/, '');
   }
   return '';
 }

@@ -27,7 +27,7 @@ public class BingoNotificationHelper {
     public static final int NOTIFICATION_ID = 7501;
     private static final String PREFS_NAME = "pnsbc_bingo_prefs";
     private static final String KEY_API_URL = "api_base_url";
-    private static final String DEFAULT_API_URL = "http://192.168.1.154:3000";
+    private static final String DEFAULT_API_URL = "https://pnsbc-parish-suite.onrender.com";
 
     public static class BingoData {
         public boolean active;
