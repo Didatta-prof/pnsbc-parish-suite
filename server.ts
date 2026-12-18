@@ -731,6 +731,7 @@ export function createApp(options?: CreateAppOptions): Express {
 
   let ytCache: { channelId: string; rawItems: StreamItem[]; fetchedAt: number } | null = null;
   const bingoSseClients = new Set<Response>();
+  const parishSseClients = new Set<Response>();
 
   function broadcastBingo(bingo: BingoState) {
     const payload = `data: ${JSON.stringify(bingo)}\n\n`;
@@ -739,6 +740,17 @@ export function createApp(options?: CreateAppOptions): Express {
         client.write(payload);
       } catch {
         bingoSseClients.delete(client);
+      }
+    }
+  }
+
+  function broadcastParishUpdate(updatedAt: string) {
+    const payload = `data: ${JSON.stringify({ updatedAt })}\n\n`;
+    for (const client of parishSseClients) {
+      try {
+        client.write(payload);
+      } catch {
+        parishSseClients.delete(client);
       }
     }
   }
@@ -774,6 +786,7 @@ export function createApp(options?: CreateAppOptions): Express {
     const tmpPath = `${dbPath}.tmp-${process.pid}-${Math.random().toString(36).slice(2, 7)}`;
     fs.writeFileSync(tmpPath, JSON.stringify(updated, null, 2), 'utf-8');
     fs.renameSync(tmpPath, dbPath);
+    broadcastParishUpdate(updated.updatedAt);
     return updated;
   }
 
@@ -924,9 +937,36 @@ export function createApp(options?: CreateAppOptions): Express {
 
   // Public parish data (all hidden/inactive items filtered out)
   app.get('/api/parish', async (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
     const db = readDb();
     const dailyWord = await getSyncedDailyWord(db.dailyWord);
     res.json(filterPublicDb({ ...db, dailyWord }));
+  });
+
+  // Real-time SSE stream for parish data updates while app is open
+  app.get('/api/parish/stream', (req, res) => {
+    res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-cache, no-transform');
+    res.setHeader('Connection', 'keep-alive');
+    res.flushHeaders?.();
+
+    const db = readDb();
+    res.write(`data: ${JSON.stringify({ updatedAt: db.updatedAt })}\n\n`);
+
+    parishSseClients.add(res);
+    const keepAlive = setInterval(() => {
+      try {
+        res.write(': ping\n\n');
+      } catch {
+        clearInterval(keepAlive);
+        parishSseClients.delete(res);
+      }
+    }, 20000);
+
+    req.on('close', () => {
+      clearInterval(keepAlive);
+      parishSseClients.delete(res);
+    });
   });
 
   // Public prayer intention submission

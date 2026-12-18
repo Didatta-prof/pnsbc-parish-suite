@@ -78,6 +78,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   });
 
   const lastSyncRef = useRef<number>(0);
+  const parishUpdatedAtRef = useRef<string>(parish.updatedAt || '');
 
   const refreshData = useCallback(async () => {
     lastSyncRef.current = Date.now();
@@ -87,7 +88,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
         fetchParishDb(),
         fetchYouTubeVideos(),
       ]);
-      setParish(filterPublicParishDb(data));
+      const filtered = filterPublicParishDb(data);
+      parishUpdatedAtRef.current = filtered.updatedAt || '';
+      setParish(filtered);
       setIsOnline(online);
       setYoutubeVideos(videos);
     } finally {
@@ -97,6 +100,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const SYNC_INTERVAL_MS = 30 * 60 * 1000;
+    const OPEN_FALLBACK_MS = 45 * 1000;
+    let cancelled = false;
+    let parishEs: EventSource | null = null;
+    let reconnectTimer: number | null = null;
+
     const startupTimer = setTimeout(() => {
       refreshData();
     }, 120);
@@ -105,15 +113,62 @@ export function AppProvider({ children }: { children: ReactNode }) {
       refreshData();
     }, SYNC_INTERVAL_MS);
 
-    const appStateListener = CapApp.addListener('appStateChange', ({ isActive }) => {
-      if (isActive && Date.now() - lastSyncRef.current >= SYNC_INTERVAL_MS) {
+    const openFallbackTimer = window.setInterval(() => {
+      if (typeof document === 'undefined' || document.visibilityState === 'visible') {
         refreshData();
+      }
+    }, OPEN_FALLBACK_MS);
+
+    const connectParishSse = () => {
+      if (cancelled || typeof EventSource === 'undefined') return;
+      const base = getApiBaseUrl();
+      try {
+        parishEs?.close();
+        parishEs = new EventSource(`${base}/api/parish/stream`);
+        parishEs.onmessage = (ev) => {
+          try {
+            const payload = JSON.parse(ev.data) as { updatedAt?: string };
+            if (
+              payload?.updatedAt &&
+              payload.updatedAt !== parishUpdatedAtRef.current
+            ) {
+              refreshData();
+            }
+          } catch {
+            // ignore parse errors
+          }
+        };
+        parishEs.onerror = () => {
+          parishEs?.close();
+          parishEs = null;
+          if (!cancelled && !reconnectTimer) {
+            reconnectTimer = window.setTimeout(() => {
+              reconnectTimer = null;
+              connectParishSse();
+            }, 5000);
+          }
+        };
+      } catch {
+        // fallback to polling
+      }
+    };
+
+    connectParishSse();
+
+    const appStateListener = CapApp.addListener('appStateChange', ({ isActive }) => {
+      if (isActive) {
+        refreshData();
+        if (!parishEs) connectParishSse();
       }
     });
 
     return () => {
+      cancelled = true;
       clearTimeout(startupTimer);
       window.clearInterval(periodicTimer);
+      window.clearInterval(openFallbackTimer);
+      if (reconnectTimer) window.clearTimeout(reconnectTimer);
+      parishEs?.close();
       appStateListener.then((l) => l.remove()).catch(() => {});
     };
   }, [refreshData]);
