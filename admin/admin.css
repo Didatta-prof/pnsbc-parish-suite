@@ -1,0 +1,167 @@
+:root {
+  --admin-crimson: #C8102E;
+  --admin-crimson-light: #E61E3F;
+  --admin-crimson-dark: #7A081A;
+  --admin-crimson-deep: #560512;
+  --admin-gold: #D4A034;
+  --admin-gold-bright: #F4CC6A;
+  --admin-gold-dark: #A97718;
+  --admin-ivory: #FAF4EB;
+  --admin-surface: #FFFDF9;
+  --admin-text: #1F1716;
+  --admin-muted: #6E625E;
+}
+
+.admin-body {
+  background: radial-gradient(circle at top right, rgba(212, 160, 52, 0.09), transparent 38%),
+    radial-gradient(circle at bottom left, rgba(200, 16, 46, 0.07), transparent 42%),
+    var(--admin-ivory);
+  color: var(--admin-text);
+  min-height: 100vh;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.admin-login-bg {
+  background: radial-gradient(circle at 20% 20%, rgba(244, 204, 106, 0.18), transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(230, 30, 63, 0.35), transparent 50%),
+    linear-gradient(145deg, #560512 0%, #8E0B21 48%, #C8102E 100%);
+}
+
+.admin-topbar {
+  background: linear-gradient(135deg, #7A081A 0%, #B80F2B 45%, #C8102E 100%);
+  border-bottom: 2px solid rgba(212, 160, 52, 0.55);
+  box-shadow: 0 8px 26px rgba(122, 8, 26, 0.25);
+}
+
+.admin-sidebar {
+  background: linear-gradient(180deg, #FFFDF9 0%, #FAF3E8 100%);
+  border: 1px solid rgba(200, 16, 46, 0.14);
+  box-shadow: 0 10px 28px rgba(122, 8, 26, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.admin-nav-btn {
+  transition: all 0.16s ease;
+  border: 1px solid transparent;
+}
+
+.admin-nav-btn:hover {
+  background: rgba(200, 16, 46, 0.07);
+  color: var(--admin-crimson-dark);
+}
+
+.admin-nav-btn-active {
+  background: linear-gradient(135deg, #E61E3F 0%, #C8102E 65%, #9B0B23 100%);
+  color: #FFFFFF !important;
+  border: 1px solid rgba(244, 204, 106, 0.45);
+  box-shadow: 0 6px 14px rgba(200, 16, 46, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+.admin-panel {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF5 100%);
+  border: 1px solid rgba(200, 16, 46, 0.14);
+  box-shadow: 0 10px 30px rgba(122, 8, 26, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.admin-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FDF8F0 100%);
+  border: 1px solid rgba(200, 16, 46, 0.14);
+  box-shadow: 0 4px 14px rgba(122, 8, 26, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition: box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.admin-card:hover {
+  border-color: rgba(200, 16, 46, 0.26);
+  box-shadow: 0 8px 20px rgba(122, 8, 26, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.admin-card-hidden {
+  background: linear-gradient(180deg, #F8F5F2 0%, #F1ECE6 100%);
+  border: 1px dashed rgba(110, 98, 94, 0.4);
+  opacity: 0.86;
+}
+
+.admin-btn-primary {
+  background: linear-gradient(180deg, #E61E3F 0%, #C8102E 58%, #9B0B23 100%);
+  color: #FFFFFF;
+  border: 1px solid #7A081A;
+  box-shadow: 0 5px 14px rgba(200, 16, 46, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.15s ease;
+}
+
+.admin-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow: 0 7px 18px rgba(200, 16, 46, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+.admin-btn-primary:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+}
+
+.admin-btn-gold {
+  background: linear-gradient(180deg, #F6D377 0%, #D4A034 60%, #A97718 100%);
+  color: #560512;
+  border: 1px solid #966812;
+  box-shadow: 0 4px 12px rgba(169, 119, 24, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: transform 0.12s ease, filter 0.15s ease;
+}
+
+.admin-btn-gold:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.admin-btn-gold:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+}
+
+.admin-btn-secondary {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F7EFE3 100%);
+  color: #560512;
+  border: 1px solid rgba(200, 16, 46, 0.22);
+  box-shadow: 0 2px 6px rgba(122, 8, 26, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: all 0.14s ease;
+}
+
+.admin-btn-secondary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #FFF7F8 0%, #FBEAE5 100%);
+  border-color: rgba(200, 16, 46, 0.4);
+}
+
+.admin-btn-danger {
+  background: linear-gradient(180deg, #FFF1F3 0%, #FFE0E5 100%);
+  color: #9B0B23;
+  border: 1px solid rgba(200, 16, 46, 0.28);
+  transition: all 0.14s ease;
+}
+
+.admin-btn-danger:hover:not(:disabled) {
+  background: linear-gradient(180deg, #FFE2E6 0%, #FFC9D2 100%);
+  border-color: #C8102E;
+}
+
+.admin-input {
+  background: #FFFFFF;
+  border: 1px solid rgba(122, 8, 26, 0.18);
+  border-radius: 0.75rem;
+  color: var(--admin-text);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.admin-input:focus {
+  outline: none;
+  border-color: var(--admin-crimson);
+  box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.14);
+}
+
+.admin-gold-banner {
+  background: linear-gradient(135deg, #FFF9EB 0%, #FDF0D1 100%);
+  border: 1px solid rgba(212, 160, 52, 0.45);
+}
+
+.admin-live-dot {
+  animation: adminPulse 1.5s infinite ease-in-out;
+}
+
+@keyframes adminPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}

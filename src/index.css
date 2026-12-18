@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@theme {
+  /* Identidade Visual — Inspirada na Foto 4 do Altar (N. Sra. do Bom Conselho: Pergaminho Damasco, Seda Carmesim e Ouro Barroco) */
+  --color-primary: #981618;
+  --color-primary-light: #C92A26;
+  --color-primary-dark: #630506;
+  --color-primary-soft: #F9EAE4;
+  --color-gold: #C3823E;
+  --color-gold-bright: #F2E294;
+  --color-gold-light: #F7E9C6;
+  --color-gold-deep: #AA5B00;
+  --color-olive: #8A7E3C;
+  --color-crimson: #7D0B0E;
+  --color-background: #F4E7D4;
+  --color-surface: #FFFBF2;
+  --color-text-main: #2C1B14;
+  --color-text-muted: #6E5644;
+}
+
+:root {
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+}
+
+body {
+  background-color: #4F0405;
+}
+
+.parish-damask-bg {
+  background-color: var(--color-background);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23B8986A' stroke-width='0.85' stroke-opacity='0.15'%3E%3Cpath d='M60 8c10 14 10 28 0 42-10-14-10-28 0-42zm0 62c10 14 10 28 0 42-10-14-10-28 0-42z'/%3E%3Cpath d='M8 60c14-10 28-10 42 0-14 10-28 10-42 0zm62 0c14-10 28-10 42 0-14 10-28 10-42 0z'/%3E%3Cpath d='M22 22c14 4 24 14 28 28-14-4-24-14-28-28zm48 48c14 4 24 14 28 28-14-4-24-14-28-28zM98 22c-4 14-14 24-28 28 4-14 14-24 28-28zM50 70c-4 14-14 24-28 28 4-14 14-24 28-28z'/%3E%3Ccircle cx='60' cy='60' r='7'/%3E%3Ccircle cx='60' cy='60' r='2.5'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 50% 18%, rgba(255, 246, 224, 0.85) 0%, rgba(244, 231, 212, 0.45) 55%, rgba(216, 199, 173, 0.55) 100%);
+  background-size: 120px 120px, 100% 100%;
+}
+
+body {
+  color: var(--color-text-main);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: contain;
+}
+
+.font-editorial {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
+/* Camada Translúcida Pergaminho (Barra inferior e painéis flutuantes) */
+.glass {
+  background: rgba(255, 250, 240, 0.90);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+}
+
+/* Cabeçalho Seda Carmesim com brilho dourado */
+.glass-crimson {
+  background:
+    radial-gradient(circle at 88% 12%, rgba(219, 53, 39, 0.36) 0%, transparent 48%),
+    linear-gradient(135deg, #630506 0%, #981618 52%, #7D0B0E 100%);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+/* Cartões em Camada de Pergaminho Iluminado com Borda Ouro Envelhecido */
+.parish-card {
+  background: linear-gradient(180deg, #FFFDF7 0%, #FBF2E1 100%);
+  border: 1px solid rgba(195, 130, 62, 0.30);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 244, 0.95),
+    0 4px 20px rgba(99, 5, 6, 0.07),
+    0 1px 4px rgba(170, 91, 0, 0.08);
+}
+
+/* Moldura Barroca Dourada para Cartões em Destaque */
+.parish-frame-gold {
+  border: 1.5px solid rgba(195, 130, 62, 0.55);
+  box-shadow:
+    inset 0 0 0 1px rgba(242, 226, 148, 0.55),
+    0 10px 28px rgba(99, 5, 6, 0.11),
+    0 2px 6px rgba(170, 91, 0, 0.12);
+}
+
+/* Cartão Seda Carmesim Drapeada com Filete Dourado */
+.parish-card-crimson {
+  background:
+    radial-gradient(circle at 90% 10%, rgba(219, 53, 39, 0.32) 0%, transparent 45%),
+    linear-gradient(145deg, #B4221E 0%, #981618 48%, #630506 100%);
+  border: 1px solid rgba(242, 226, 148, 0.42);
+  box-shadow:
+    inset 0 0 0 1px rgba(242, 226, 148, 0.16),
+    0 12px 30px rgba(99, 5, 6, 0.28);
+}
+
+/* Medalhão Carmesim Direto com Ícone em Creme Marfim */
+.parish-icon-medallion {
+  position: relative;
+  background: linear-gradient(145deg, #981618 0%, #7D0B0E 100%);
+  border: 1px solid rgba(195, 130, 62, 0.50);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 251, 242, 0.16),
+    0 4px 12px rgba(99, 5, 6, 0.18);
+}
+
+.parish-icon-medallion > svg {
+  position: relative;
+  z-index: 1;
+  color: #FFFBF2;
+}
+
+.parish-btn-primary {
+  background: linear-gradient(135deg, #B8241C 0%, #981618 55%, #630506 100%);
+  color: #FFFBF2;
+  border: 1px solid rgba(242, 226, 148, 0.30);
+  box-shadow: 0 8px 20px rgba(99, 5, 6, 0.26);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.parish-btn-primary:hover {
+  filter: brightness(1.07);
+}
+
+.parish-btn-primary:active {
+  transform: scale(0.97);
+}
+
+.parish-btn-gold {
+  background: linear-gradient(135deg, #FCE8A6 0%, #DDA73B 52%, #B87B1E 100%);
+  color: #4A120D;
+  border: 1px solid rgba(255, 244, 198, 0.72);
+  box-shadow: 0 4px 14px rgba(170, 91, 0, 0.30);
+}
+
+.parish-pill-live {
+  background: linear-gradient(135deg, #DB3527 0%, #981618 100%);
+  color: #FFFBF2;
+  box-shadow: 0 4px 14px rgba(152, 22, 24, 0.38);
+}
+
+.parish-pill-upcoming {
+  background: linear-gradient(135deg, #FFF6D6 0%, #F2E294 100%);
+  color: #6B3D00;
+  border: 1px solid rgba(195, 130, 62, 0.48);
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Battery saver: pause all CSS animations and transitions when app is backgrounded */
+html.app-backgrounded *,
+html.app-backgrounded *::before,
+html.app-backgrounded *::after {
+  animation-play-state: paused !important;
+  transition: none !important;
+}

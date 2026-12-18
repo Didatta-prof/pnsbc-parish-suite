@@ -1,0 +1,6 @@
+{
+  "name": "PNSBC App",
+  "description": "Aplicativo PWA para a Paróquia Nossa Senhora do Bom Conselho (Princesa Isabel PB)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

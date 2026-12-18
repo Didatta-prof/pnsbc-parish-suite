@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">PNSBC Paróquia</string>
+    <string name="title_activity_main">PNSBC Paróquia</string>
+    <string name="package_name">br.pb.princesaisabel.pnsbc</string>
+    <string name="custom_url_scheme">br.pb.princesaisabel.pnsbc</string>
+</resources>
